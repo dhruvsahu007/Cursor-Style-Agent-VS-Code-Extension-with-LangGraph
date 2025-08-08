@@ -100,5 +100,6 @@
 	"dependencies": {
 		"@langchain/core": "^0.1.0",
 		"@langchain/langgraph": "^0.1.0"
-	}
+	},
+	"Transform": "AWS::Serverless-2016-10-31"
 }
