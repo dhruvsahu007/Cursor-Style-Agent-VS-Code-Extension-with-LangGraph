@@ -1,0 +1,9 @@
+{
+    "typescript.preferences.includePackageJsonAutoImports": "auto",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll": "explicit"
+    },
+    "cursor-agent.enableLogging": true,
+    "cursor-agent.maxHistoryEntries": 100
+}

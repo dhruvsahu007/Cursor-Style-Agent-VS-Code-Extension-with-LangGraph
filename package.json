@@ -1,0 +1,104 @@
+{
+  "name": "cursor-style-agent",
+  "displayName": "Cursor-Style AI Agent",
+  "description": "AI-powered code editing and search extension using LangGraph",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cursor-agent.smartEdit",
+        "title": "Smart Edit",
+        "category": "Cursor Agent"
+      },
+      {
+        "command": "cursor-agent.semanticSearch",
+        "title": "Semantic Search",
+        "category": "Cursor Agent"
+      },
+      {
+        "command": "cursor-agent.regexSearch",
+        "title": "Regex Search",
+        "category": "Cursor Agent"
+      },
+      {
+        "command": "cursor-agent.replaceText",
+        "title": "Replace Text",
+        "category": "Cursor Agent"
+      },
+      {
+        "command": "cursor-agent.insertAtCursor",
+        "title": "Insert at Cursor",
+        "category": "Cursor Agent"
+      },
+      {
+        "command": "cursor-agent.showEditHistory",
+        "title": "Show Edit History",
+        "category": "Cursor Agent"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "cursor-agent.smartEdit",
+        "key": "ctrl+shift+e",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "cursor-agent.semanticSearch",
+        "key": "ctrl+shift+s",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "cursor-agent.smartEdit",
+          "group": "cursor-agent"
+        },
+        {
+          "command": "cursor-agent.semanticSearch",
+          "group": "cursor-agent"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Cursor Agent",
+      "properties": {
+        "cursor-agent.enableLogging": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable logging for debugging"
+        },
+        "cursor-agent.maxHistoryEntries": {
+          "type": "number",
+          "default": 100,
+          "description": "Maximum number of edit history entries"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "@langchain/core": "^0.1.0",
+    "@langchain/langgraph": "^0.1.0"
+  }
+}
